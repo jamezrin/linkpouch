@@ -29,7 +29,7 @@ env:
 jobs:
   # ── Step 1: Build the JAR (once, platform-independent) ──────────────────────
   build-jar:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     services:
       postgres:
         image: postgres:18-alpine
@@ -79,7 +79,7 @@ jobs:
 
   # ── Step 2: Build multi-arch container images ───────────────────────────────
   build-amd64:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: build-jar
     steps:
       - name: Checkout repository
@@ -122,7 +122,7 @@ jobs:
           cache-to: type=gha,mode=min,scope=stash-service-amd64
 
   build-arm64:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     needs: build-jar
     steps:
       - name: Checkout repository
@@ -166,7 +166,7 @@ jobs:
 
   # ── Step 3: Merge into a multi-arch manifest ────────────────────────────────
   merge-manifests:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: [build-amd64, build-arm64]
     permissions:
       contents: read
