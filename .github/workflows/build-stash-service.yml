@@ -47,7 +47,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install Atlas
         uses: ariga/setup-atlas@v0
@@ -83,7 +83,7 @@ jobs:
     needs: build-jar
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Download boot JAR
         uses: actions/download-artifact@v8
@@ -126,7 +126,7 @@ jobs:
     needs: build-jar
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Download boot JAR
         uses: actions/download-artifact@v8
